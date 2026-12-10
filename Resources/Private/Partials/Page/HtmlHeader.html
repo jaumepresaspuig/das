@@ -58,18 +58,17 @@
     <v:page.header>
 <script type="application/ld+json">
 {bracket}
-"@context": "http://schema.org",
-"@type": "breadcrumbList",
-"itemListElement": [
-<f:for each="{menu}" as="page" iteration="iteration"> {bracket}
-    "@type": "ListItem",
-    "position": {iteration.cycle},
-    "item": {bracket}
-        "@id": "{f:uri.typolink(parameter: '{page.uid}', absolute: 1)}",
-        "name": "{page.title}"
-    }
-}<f:if condition="!{iteration.isLast}">,</f:if>
-</f:for>]
+    "@context": "http://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [<f:for each="{menu}" as="page" iteration="iteration">
+        {bracket}
+            "@type": "WebPage",
+            "position": {iteration.cycle},
+            "@id": "{f:uri.typolink(parameter: '{page.uid}', absolute: 1)}",
+            "name": "{page.title}"<f:if condition="{page.description}">,
+            "description": "{page.description}"</f:if>
+        }<f:if condition="!{iteration.isLast}">,</f:if></f:for>
+    ]
 }
 </script>
     </v:page.header>

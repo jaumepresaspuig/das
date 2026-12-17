@@ -6,7 +6,7 @@
 </f:if>
 <f:if condition="{show}">
     <div class="tx-dioptrine-content-paginator tx-dioptrine-content-paginator-layout-{layout}" data-id="c{record.uid}">
-        <nav role="pagination">
+        <nav aria-label="{f:translate(extensionName: 'das', key: 'paginator')}">
             <ul class="pagination justify-content-center">
                 <v:menu.browse as="pages">
                     <f:if condition="{layout} == 1">

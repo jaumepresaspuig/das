@@ -65,8 +65,10 @@
             "@type": "WebPage",
             "position": {iteration.cycle},
             "@id": "{f:uri.typolink(parameter: '{page.uid}', absolute: 1)}",
-            "name": "{page.title}"<f:if condition="{page.description}">,
-            "description": "{page.description}"</f:if>
+            "name": "{page.title}",
+            <f:if condition="{page.description}">"description": "{page.description}",</f:if>
+            "datePublished": "{page.crdate-> f:format.date(format: 'Y-m-dTH:i:s')}",
+            "dateModified": "{page.SYS_LASTCHANGED -> f:format.date(format: 'Y-m-dTH:i:s')}"
         }<f:if condition="!{iteration.isLast}">,</f:if></f:for>
     ]
 }

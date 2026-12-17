@@ -4,7 +4,7 @@
 >
 
 <f:if condition="{pagination}">
-    <nav class="mt-3">
+    <nav class="mt-3" aria-label="{f:translate(key: 'displayResults.pages')}">
         <ul class="pagination pagination-sm justify-content-center">
             <li class="page-item{f:if(condition: '!{pagination.previousPageNumber}', then: ' disabled')}">
                 <a href="#" class="page-link tx-indexedsearch-page-selector" data-prefix="tx_indexedsearch" data-pointer="0" data-free-index-uid="{freeIndexUid}" role="button">

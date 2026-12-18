@@ -35,7 +35,7 @@
                 {answer}
             </div>
             <div class="progress" style="height: {size_of_bars}px;">
-                <div class="progress-bar bg-{color} {f:if(condition: '{stripped_bars}', then: 'progress-bar-striped')} {f:if(condition: '{animated_stripes}', then: 'progress-bar-animated')}" aria-valuenow="{results.results.{i.cycle}.percent}" role="progressbar" data-area="{results.results.{i.cycle}.percent}" style="width: {f:if(condition: '{animated_bars}', then: '0', else: '{results.results.{i.cycle}.percent}%')};">
+                <div class="progress-bar bg-{color} {f:if(condition: '{stripped_bars}', then: 'progress-bar-striped')} {f:if(condition: '{animated_stripes}', then: 'progress-bar-animated')}" aria-valuenow="{results.results.{i.cycle}.percent}" aria-label="{answer}" data-area="{results.results.{i.cycle}.percent}" style="width: {f:if(condition: '{animated_bars}', then: '0', else: '{results.results.{i.cycle}.percent}%')};">
                     {results.results.{i.cycle}.votes} / {results.results.{i.cycle}.percent}%
                 </div>
             </div>

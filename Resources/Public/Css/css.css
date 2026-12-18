@@ -33,7 +33,12 @@ h1,
 h2,
 h3,
 h4,
-h5 {
+h5,
+.h1,
+.h2,
+.h3,
+.h4,
+.h5  {
     font-family: Oswald, arial, sans-serif
 }
 
@@ -208,6 +213,10 @@ video.bg-video {
 .ce-type-textmedia-gallery a.play-video.play-video-vimeo:after {
     background-image: url(../Images/youtube.svg);
     background-size: 20%
+}
+
+.img-rounded-circle img {
+    border-radius: 50% !important
 }
 
 /* Audio */
@@ -999,13 +1008,13 @@ html[data-bs-theme="dark"] {
     border-bottom-right-radius: 0;
 }
 
-@media (min-width: 576px) {
+@media (max-width: 576px) {
     .tx-das-content-sidece {
-        right: -500px;
-        width: 500px;
+        right: -350px;
+        width: 350px;
     }
     .tx-das-content-sidece.shadow {
-        width: 500px;
+        width: 350px;
     }
 }
 

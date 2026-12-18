@@ -17,7 +17,7 @@
     <f:variable name="colss" value="{12 / columns}" />
     <f:variable name="counter" value="0" />
     <f:for each="{items -> v:iterator.chunk(count: '{columns}')}" as="itemx" iteration="iteration">
-        <div class="row row-cols-1 row-cols-md-{columns">
+        <div class="row row-cols-1 row-cols-md-{columns}">
             <f:for each="{itemx}" as="item" iteration="iterationx">
                 <f:variable name="cols" value="{f:if(condition: '{iterationx.total} < {columns}', then: '{12 / iterationx.total}', else: '{colss}')}" />
                 <div class="col-md-{cols} d-flex">
@@ -38,7 +38,7 @@
             </h2>
         </div>
         <div class="card-body">
-            <h1 class="card-title pricing-card-title"><f:if condition="{item.currency_position} == 2">{item.currency}</f:if>{item.price}<f:if condition="{item.currency_position} == 1">{item.currency}</f:if><f:if condition="{item.text_after}"><small class="text-muted fw-light">{item.text_after}</small></f:if></h1>
+            <h2 class="card-title pricing-card-title h1"><f:if condition="{item.currency_position} == 2">{item.currency}</f:if>{item.price}<f:if condition="{item.currency_position} == 1">{item.currency}</f:if><f:if condition="{item.text_after}"><small class="text-muted fw-light">{item.text_after}</small></f:if></h2>
             <p class="card-text mt-3">
                 <f:format.nl2br>{item.text}</f:format.nl2br>
             </p>

@@ -8,9 +8,9 @@
 <div class="featured">
     <v:content.render column="4" />
 </div>
-<main class="container pt-4" role="main">
+<main class="container pt-4">
     <div class="row">
-        <aside id="leftColumn" class="col-md-3 gx-0">
+        <aside id="leftColumn" class="col-md-3 gx-0" role="complementary">
             <v:content.render column="1" slide="{InteriorLsRSlide}" />
         </aside>
         <div id="pageContent" class="col-md-6 gx-0">
@@ -23,7 +23,7 @@
             <v:content.render column="5" slide="-1" />
             <!--TYPO3SEARCH_end-->
         </div>
-        <aside id="rightColumn" class="col-md-3">
+        <aside id="rightColumn" class="col-md-3" role="complementary">
             <v:content.render column="2" />
         </aside>
     </div>

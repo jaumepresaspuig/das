@@ -19,11 +19,11 @@
     <fieldset>
         <legend class="d-none"><f:translate key="login" /></legend>
         <p class="form-floating">
-            <f:form.textfield name="user" required="true" autocomplete="username" id="tx-felogin-input-username" placeholder="{f:translate(key: 'username')}" class="form-control" />
+            <f:form.textfield name="user" required="true" autocomplete="username" id="tx-felogin-input-username" placeholder="{f:translate(key: 'username')}" class="form-control" aria-label="{f:translate(key: 'username')}" />
             <label for="tx-felogin-input-username"><f:translate key="username" /></label>
         </p>
         <p class="form-floating">
-            <f:form.password name="pass" required="required" autocomplete="current-password" id="tx-felogin-input-password" placeholder="{f:translate(key: 'password')}" class="form-control" />
+            <f:form.password name="pass" required="required" autocomplete="current-password" id="tx-felogin-input-password" placeholder="{f:translate(key: 'password')}" class="form-control" aria-label="{f:translate(key: 'password')}" />
             <label for="tx-felogin-input-password"><f:translate key="password" /></label>
         </p>
         <f:if condition="{permaloginStatus} > -1">

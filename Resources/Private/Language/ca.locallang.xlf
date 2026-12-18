@@ -75,6 +75,14 @@
                 <source>Enlarge</source>
                 <target>Amplia</target>
             </trans-unit>
+            <trans-unit id="paginator">
+                <source>Paginator</source>
+                <target>Paginador</target>
+            </trans-unit>
+            <trans-unit id="left_column">
+                <source>Left column</source>
+                <target>Columna esquerra</target>
+            </trans-unit>
         </body>
     </file>
 </xliff>

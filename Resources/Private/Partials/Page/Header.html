@@ -1,9 +1,11 @@
+{namespace das=Jp\Das\ViewHelpers}
+
 <f:variable name="rootline" value="{v:page.rootline()}" />
 <f:variable name="home" value="{rootline.0}" />
 <header id="pageHeader" class="shadow-sm{f:if(condition: '{home.tx_das_bstheme} == \'light\'', then: ' bg-white')}" aria-label="{f:translate(extensionName: 'das', key: 'navigation')}">
     <nav class="navbar navbar-expand-lg container" aria-label="{f:translate(extensionName: 'das', key: 'navigation')}">
         <div class="container">
-            <f:link.typolink parameter="{home.uid}" class="navbar-brand" additionalParams="{aria-label: siteTitle}">
+            <f:link.typolink parameter="{home.uid}" class="navbar-brand">
                 <v:page.resources.fal table="pages" field="tx_das_logo" as="images" uid="{home.uid}">
                     {images -> v:iterator.first() -> f:variable(name: 'image')}
                     <img src="{f:if(condition: '{image.uid}', then: '{f:uri.image(src: \'{image.uid}\', treatIdAsReference: 1)}', else: '{f:uri.image(src: \'EXT:{theme}/Resources/Public/Images/logo.png\', treatIdAsReference: 1)}')}" alt="{siteTitle}" title="{siteTitle}" />
@@ -197,26 +199,7 @@
                     <f:if condition="{home.tx_das_showlanguageselector}">
                         <ul class="navbar-nav ms-auto mx-3">
                             <li class="nav-item dropdown float-end text-uppercase">
-                                <v:page.languageMenu hideNotTranslated="0" as="languages">
-                                    <f:for each="{languages}" as="language">
-                                        <f:if condition="{language.current}">
-                                            <a href="#" class="nav-link dropdown-toggle show" role="button" data-bs-toggle="dropdown" aria-expanded="false">
-                                                {language.iso}
-                                            </a>
-                                        </f:if>
-                                    </f:for>
-                                    <ul class="dropdown-menu w-auto">
-                                        <f:for each="{languages}" as="language">
-                                            <f:if condition="!{language.current}">
-                                                <li>
-                                                    <a href="{language.url}" title="{language.label}" class="dropdown-item">
-                                                        {language.iso}
-                                                    </a>
-                                                </li>
-                                            </f:if>
-                                        </f:for>
-                                    </ul>
-                                </v:page.languageMenu>
+                                <f:render partial="LanguageMenu" arguments="{_all}" />
                             </li>
                         </ul>
                     </f:if>

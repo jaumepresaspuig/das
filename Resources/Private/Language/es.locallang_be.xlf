@@ -427,6 +427,18 @@
                 <source>Show language selector</source>
                 <target>Mostrar selector de idioma</target>
             </trans-unit>
+            <trans-unit id="pages.languageselectorlabel">
+                <source>Language selector label</source>
+                <target>Etiqueta del selector de idioma</target>
+            </trans-unit>
+            <trans-unit id="pages.languageselectorlabel.code">
+                <source>Code</source>
+                <target>Código</target>
+            </trans-unit>
+            <trans-unit id="pages.languageselectorlabel.name">
+                <source>Name</source>
+                <target>Nombre</target>
+            </trans-unit>
             <trans-unit id="pages.html_header">
                 <source>HTML header</source>
                 <target>Encabezado HTML</target>

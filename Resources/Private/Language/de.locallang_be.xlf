@@ -435,6 +435,18 @@
                 <source>Show language selector</source>
                 <target>Sprachauswahl anzeigen</target>
             </trans-unit>
+            <trans-unit id="pages.languageselectorlabel">
+                <source>Language selector label</source>
+                <target>Sprachauswahllabel</target>
+            </trans-unit>
+            <trans-unit id="pages.languageselectorlabel.code">
+                <source>Code</source>
+                <target>Code</target>
+            </trans-unit>
+            <trans-unit id="pages.languageselectorlabel.name">
+                <source>Name</source>
+                <target>Name</target>
+            </trans-unit>
             <trans-unit id="pages.html_header">
                 <source>HTML header</source>
                 <target>HTML-Kopf</target>

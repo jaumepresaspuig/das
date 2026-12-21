@@ -1547,6 +1547,10 @@
                 <source>Second image a PNG to be used as a mask. It has to have a transparent or semi-transparent area. Black indicates fully transparent.</source>
                 <target>La segona imatge ha de ser un PNG que s'utilitzarà com a màscara. Ha de tenir una zona transparent o semitransparent. El negre indica transparència completa.</target>
             </trans-unit>
+            <trans-unit id="tt_content.maskedimage.image">
+                <source>Image</source>
+                <target>Imatge</target>
+            </trans-unit>
             <trans-unit id="tt_content.magnifierglass">
                 <source>Magnifier glass</source>
                 <target>Lupa d'augment</target>

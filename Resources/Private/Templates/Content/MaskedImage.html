@@ -1,3 +1,5 @@
+{namespace das=Jp\Das\ViewHelpers}
+
 <f:layout name="Content" />
 
 <f:section name="Configuration">
@@ -51,13 +53,18 @@
             </tr>
             <tr>
                 <th>
-                    <f:translate key="LLL:EXT:das/Resources/Private/Language/locallang_be.xlf:tt_content.maskedimage.images" />
+                    <f:translate key="LLL:EXT:das/Resources/Private/Language/locallang_be.xlf:tt_content.maskedimage.image" />
                 </th>
                 <td>
-                    <v:page.resources.fal table="tt_content" field="images" as="images" record="{record}">
-                        <img src="{f:uri.image(src: '{images.0.id}', width: 75, treatIdAsReference: 1)}" width="75" alt="" />
-                        <img src="{f:uri.image(src: '{images.1.id}', width: 75, treatIdAsReference: 1)}" width="75" alt="" />
-                    </v:page.resources.fal>
+                    <f:variable name="images" value="{das:getFalRecords(uid: record.uid, table: 'tt_content', field: 'images')}" />
+                    <f:if condition="{images.0}">
+                        <f:variable name="style" value="" />
+                        <f:if condition="{images.1}">
+                            <f:variable name="mask" value="{f:uri.image(src: '{images.1.uid}', treatIdAsReference: 1)}" />
+                            <f:variable name="style" value="mask-repeat: no-repeat; mask-size: cover; -webkit-mask-image: url({mask}); mask-image: url({mask});" />
+                        </f:if>
+                        <f:image image="{images.0}" width="75" alt="" style="{style}" />
+                    </f:if>
                 </td>
             </tr>
         </tbody>        

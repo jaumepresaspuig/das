@@ -1543,6 +1543,10 @@
                 <source>Second image a PNG to be used as a mask. It has to have a transparent or semi-transparent area. Black indicates fully transparent.</source>
                 <target>Das zweite Bild ist ein PNG, das als Maske verwendet wird. Es muss einen transparenten oder halbtransparenten Bereich haben. Schwarz bedeutet vollständig transparent.</target>
             </trans-unit>
+            <trans-unit id="tt_content.maskedimage.image">
+                <source>Image</source>
+                <target>Bild</target>
+            </trans-unit>
             <trans-unit id="tt_content.magnifierglass">
                 <source>Magnifier glass</source>
                 <target>Bildlupe</target>

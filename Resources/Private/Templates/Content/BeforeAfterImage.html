@@ -1,3 +1,5 @@
+{namespace das=Jp\Das\ViewHelpers}
+
 <f:layout name="Content" />
 
 <f:section name="Configuration">
@@ -70,23 +72,24 @@
                     <f:translate key="LLL:EXT:das/Resources/Private/Language/locallang_be.xlf:tt_content.beforeafterimage.images" />
                 </th>
                 <td>
-                    <div style="position: relative; width: 100px; overflow: hidden;">
-                        <v:page.resources.fal table="tt_content" field="images" as="images" record="{record}">
-                            <img src="{f:uri.image(src: '{images.1.id}', width: 100, treatIdAsReference: 1)}" width="100" alt="" />
+                    <f:variable name="images" value="{das:getFalRecords(uid: record.uid, table: 'tt_content', field: 'images')}" />
+                    <f:if condition="{images.0} && {images.1}">
+                        <div style="position: relative; width: 100px; overflow: hidden;">
+                            <f:image image="{images.1}" width="100" alt="" />
                             <f:if condition="{disposition} == 'h'">
                                 <f:then>
                                     <div style="position: absolute; top: 0; left: 0; width: 50px; overflow: hidden;">
-                                        <img src="{f:uri.image(src: '{images.0.id}', width: 100, treatIdAsReference: 1)}" width="100" alt="" style="max-width: 100px !important;" />
+                                        <f:image image="{images.0}" width="100" width="100" alt="" style="max-width: 100px !important;" />
                                     </div>
                                 </f:then>
                                 <f:else>
                                     <div style="position: absolute; top: 0; left: 0; height: 50%; overflow: hidden;">
-                                        <img src="{f:uri.image(src: '{images.0.id}', width: 100, treatIdAsReference: 1)}" width="100" alt="" style="max-width: 100px !important;" />
+                                        <f:image image="{images.0}" width="100" width="100" alt="" style="max-width: 100px !important;" />
                                     </div>
                                 </f:else>
                             </f:if>
-                        </v:page.resources.fal>
-                    </div>
+                        </div>
+                    </f:if>
                 </td>
             </tr>
         </tbody>        

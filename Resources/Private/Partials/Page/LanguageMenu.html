@@ -1,0 +1,27 @@
+{namespace das=Jp\Das\ViewHelpers}
+
+<f:variable name="languageMenu" value="{das:languageMenu()}" />
+<f:for each="{languageMenu.languages}" as="language">
+    <f:if condition="{language.languageId} == {languageMenu.currentLanguageId}">
+        <a href="#" class="nav-link dropdown-toggle show" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+            <f:if condition="{home.tx_das_languageselectorlabel} == 'code'">
+                <f:then>{language.locale.languageCode}</f:then>
+                <f:else>{language.title}</f:else>
+            </f:if>
+        </a>
+    </f:if>
+</f:for>
+<ul class="dropdown-menu w-auto">
+    <f:for each="{languageMenu.languages}" as="language">
+        <f:if condition="{language.languageId} != {languageMenu.currentLanguageId}">
+            <li>
+                <f:link.typolink parameter="{data.uid}" language="{language.languageId}" title="{language.title}" class="dropdown-item">
+                    <f:if condition="{home.tx_das_languageselectorlabel} == 'code'">
+                        <f:then>{language.locale.languageCode}</f:then>
+                        <f:else>{language.title}</f:else>
+                    </f:if>
+                </f:link.typolink>
+            </li>
+        </f:if>
+    </f:for>
+</ul>

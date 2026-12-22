@@ -1,3 +1,5 @@
+{namespace das=Jp\Das\ViewHelpers}
+
 <f:layout name="Content" />
 
 <f:section name="Configuration">
@@ -92,23 +94,21 @@
                 <td colspan="2">
                     <strong><f:translate key="LLL:EXT:das/Resources/Private/Language/locallang_be.xlf:tt_content.audioplayer.files" /></strong>
                     <ul class="mt-2">
-                        <v:page.resources.fal table="tt_content" field="assets" record="{record}" as="files">
-                            <f:for each="{files}" as="file">
-                                <li{f:if(condition: '{file.hidden}', then: ' class="text-muted"')}>
-                                    <f:if condition="{file.tx_das_cover}">
-                                        <f:then>
-                                            <v:page.resources.fal table="sys_file_metadata" field="tx_das_cover" uid="{file.file}" as="covers">
-                                                <img src="{f:uri.image(src: '{covers.0.id}', width: '20c', height: '20c', absolute: 1)}" width="20" height="20" alt="{file.title}" class="me-1 mb-1" />
-                                            </v:page.resources.fal>
-                                        </f:then>
-                                        <f:else>
-                                            <f:image src="EXT:das/Resources/Public/Images/Colors/bg_{color}.svg" width="20" height="20" alt="{f:translate(key: 'LLL:EXT:das/Resources/Private/Language/locallang_be.xlf:colors.{color})}" class="d-inline-block me-1 mb-1" />
-                                        </f:else>
-                                    </f:if>
-                                    <strong>{file.title}</strong>. {v:format.replace(content: '{file.description}', substring: '{f:format.raw(value: "\r\n|\n|\r")}', replacement: '. ')}
-                                </li>
-                            </f:for>
-                        </v:page.resources.fal>
+                        <f:variable name="files" value="{das:getFalRecords(uid: record.uid, table: 'tt_content', field: 'assets')}" />
+                        <f:for each="{files}" as="file">
+                            <f:variable name="images" value="{das:getFalRecords(uid: '{das:getUidLocal(record: file)}', table: 'sys_file_metadata', field: 'tx_das_cover')}" />
+                            <li{f:if(condition: '{file.hidden}', then: ' class="text-muted"')}>
+                                <f:if condition="{images.0}">
+                                    <f:then>
+                                        <f:image image="{images.0}" width="20" height="20" alt="{file.title}" class="me-1 mb-1" />
+                                    </f:then>
+                                    <f:else>
+                                        <f:image src="EXT:das/Resources/Public/Images/Colors/bg_{color}.svg" width="20" height="20" alt="{f:translate(key: 'LLL:EXT:das/Resources/Private/Language/locallang_be.xlf:colors.{color})}" class="d-inline-block me-1 mb-1" />
+                                    </f:else>
+                                </f:if>
+                                <strong>{file.title}</strong>. {v:format.replace(content: '{file.description}', substring: '{f:format.raw(value: "\r\n|\n|\r")}', replacement: '. ')}
+                            </li>
+                        </f:for>
                     </ul>
                 </td>
             </tr>

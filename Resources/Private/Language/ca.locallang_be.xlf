@@ -435,6 +435,22 @@
                 <source>Show language selector</source>
                 <target>Mostra selector d'idioma</target>
             </trans-unit>
+            <trans-unit id="pages.show_language_selector">
+                <source>Show language selector</source>
+                <target>Mostra selector d'idioma</target>
+            </trans-unit>
+            <trans-unit id="pages.languageselectorlabel">
+                <source>Language selector label</source>
+                <target>Etiqueta del selector d'idioma</target>
+            </trans-unit>
+            <trans-unit id="pages.languageselectorlabel.code">
+                <source>Code</source>
+                <target>Codi</target>
+            </trans-unit>
+            <trans-unit id="pages.languageselectorlabel.name">
+                <source>Name</source>
+                <target>Nom</target>
+            </trans-unit>
             <trans-unit id="pages.html_header">
                 <source>HTML header</source>
                 <target>Capçalera HTML</target>
@@ -1546,6 +1562,10 @@
             <trans-unit id="tt_content.maskedimage.images.description">
                 <source>Second image a PNG to be used as a mask. It has to have a transparent or semi-transparent area. Black indicates fully transparent.</source>
                 <target>La segona imatge ha de ser un PNG que s'utilitzarà com a màscara. Ha de tenir una zona transparent o semitransparent. El negre indica transparència completa.</target>
+            </trans-unit>
+            <trans-unit id="tt_content.maskedimage.image">
+                <source>Image</source>
+                <target>Imatge</target>
             </trans-unit>
             <trans-unit id="tt_content.magnifierglass">
                 <source>Magnifier glass</source>

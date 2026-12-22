@@ -60,11 +60,41 @@ $tempColumns = [
     'tx_das_showlanguageselector' => [
         'label' => $languageFilePrefix . 'show_language_selector',
         'displayCond' => 'FIELD:is_siteroot:REQ:true',
+        'onChange' => 'reload',
         'l10n_mode' => 'exclude',
         'l10n_display' => 'defaultAsReadonly',
         'config' => [
             'type' => 'check',
             'renderType' => 'checkboxToggle'
+        ]
+    ],
+    'tx_das_languageselectorlabel' => [
+        'label' => $languageFilePrefix . 'languageselectorlabel',
+        'displayCond' => [
+            'AND' => [
+                'FIELD:is_siteroot:REQ:true',
+                'FIELD:tx_das_showlanguageselector:REQ:true'
+            ]
+        ],
+        'l10n_mode' => 'exclude',
+        'l10n_display' => 'defaultAsReadonly',
+        'config' => [
+            'type' => 'select',
+            'renderType' => 'selectSingle',
+            'items' => [
+                [
+                    'label' => $languageFilePrefix . 'languageselectorlabel.code',
+                    'value' => 'code'
+                ],
+                [
+                    'label' => $languageFilePrefix . 'languageselectorlabel.name',
+                    'value' => 'title'
+                ]
+            ],
+            'size' => 1,
+            'minitems' => 1,
+            'maxitems' => 1,
+            'default' => 'code'
         ]
     ],
     'tx_das_navigationlevels' => [
@@ -383,6 +413,7 @@ $GLOBALS['TCA']['pages']['palettes']['page'] = [
         --linebreak--,
         tx_das_structureddata,
         tx_das_showlanguageselector,
+        tx_das_languageselectorlabel,
         tx_das_showpagetitle,
         --linebreak--,
         tx_das_breadcrumb,

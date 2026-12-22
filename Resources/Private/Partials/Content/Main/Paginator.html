@@ -1,53 +1,54 @@
+{namespace das=Jp\Das\ViewHelpers}
+
 <f:variable name="show" value="1" />
 <f:if condition="{only_subpages}">
-    <f:if condition="{page.uid} == {record.pid} || {page.pid} != {record.pid}">
+    <f:if condition="{pages.currentPageId} == {record.pid} || {page.pid} != {record.pid}">
         <f:variable name="show" value="0" />
     </f:if>
 </f:if>
+<f:variable name="pages" value="{das:paginator()}" />
 <f:if condition="{show}">
-    <div class="tx-dioptrine-content-paginator tx-dioptrine-content-paginator-layout-{layout}" data-id="c{record.uid}">
+    <div class="tx-das-content-paginator tx-das-content-paginator-layout-{layout}" data-id="c{record.uid}">
         <nav aria-label="{f:translate(extensionName: 'das', key: 'paginator')}">
             <ul class="pagination justify-content-center">
-                <v:menu.browse as="pages">
-                    <f:if condition="{layout} == 1">
-                        <li class="page-item {f:if(condition: '!{pages.prev}', then: 'disabled')}">
-                            <a class="page-link" href="{f:if(condition: '{pages.prev}', then: '{pages.prev.link}', else: '#')}" aria-label="{pages.prev.title}" role="button">
-                                <span aria-hidden="true">&laquo;</span> {pages.prev.title}
-                            </a>
-                        </li>
-                        <li class="page-item {f:if(condition: '!{pages.next}', then: 'disabled')}">
-                            <a class="page-link" href="{f:if(condition: '{pages.next}', then: '{pages.next.link}', else: '#')}" aria-label="{pages.next.title}" role="button">
-                                {pages.next.title} <span aria-hidden="true">&raquo;</span>
-                            </a>
-                        </li>
-                    </f:if>
-                    <f:if condition="{layout} == 2">
-                        <f:variable name="disable" value="{f:if(condition: '!{pages.first} || {pages.first.uid} == {page.uid}', then: '1', else: '0')}" />
-                        <li class="page-item {f:if(condition: '{disable}', then: 'disabled')}">
-                            <a class="page-link" href="{f:if(condition: '{disable}', then: '#', else: '{pages.first.link}')}" aria-label="{pages.first.title}"{f:if(condition: '{disable}', else: ' title="{pages.first.title}"')} role="button">
-                                <span aria-hidden="true">&laquo;</span> <f:translate key="LLL:EXT:das/Resources/Private/Language/locallang_be.xlf:tt_content.paginator.first" />
-                            </a>
-                        </li>
-                        <f:variable name="disable" value="{f:if(condition: '!{pages.prev} || {pages.prev.uid} == {page.uid}', then: '1', else: '0')}" />
-                        <li class="page-item {f:if(condition: '{disable}', then: 'disabled')}">
-                            <a class="page-link" href="{f:if(condition: '{disable}', then: '#', else: '{pages.prev.link}')}" aria-label="{pages.prev.title}"{f:if(condition: '{disable}', else: ' title="{pages.prev.title}"')} role="button">
-                                <span aria-hidden="true">&lsaquo;</span> <f:translate key="LLL:EXT:das/Resources/Private/Language/locallang_be.xlf:tt_content.paginator.prev" />
-                            </a>
-                        </li>
-                        <f:variable name="disable" value="{f:if(condition: '!{pages.next} || {pages.next.uid} == {page.uid}', then: '1', else: '0')}" />
-                        <li class="page-item {f:if(condition: '{disable}', then: 'disabled')}">
-                            <a class="page-link" href="{f:if(condition: '{disable}', then: '#', else: '{pages.next.link}')}" aria-label="{pages.next.title}"{f:if(condition: '{disable}', else: ' title="{pages.next.title}"')} role="button">
-                                <f:translate key="LLL:EXT:das/Resources/Private/Language/locallang_be.xlf:tt_content.paginator.next" /> <span aria-hidden="true">&rsaquo;</span>
-                            </a>
-                        </li>
-                        <f:variable name="disable" value="{f:if(condition: '!{pages.last} || {pages.last.uid} == {page.uid}', then: '1', else: '0')}" />
-                        <li class="page-item {f:if(condition: '{disable}', then: 'disabled')}">
-                            <a class="page-link" href="{f:if(condition: '{disable}', then: '#', else: '{pages.last.link}')}" aria-label="{pages.last.title}"{f:if(condition: '{disable}', else: ' title="{pages.last.title}"')} role="button">
-                                <f:translate key="LLL:EXT:das/Resources/Private/Language/locallang_be.xlf:tt_content.paginator.last" /> <span aria-hidden="true">&raquo;</span>
-                            </a>
-                        </li>
-                    </f:if>
-                </v:menu.browse>
+                <f:if condition="{layout} == 1">
+                    <li class="page-item {f:if(condition: '!{pages.previous}', then: 'disabled')}">
+                        <a class="page-link" href="{f:if(condition: '{pages.previous}', then: '{pages.previous.slug}', else: '#')}" aria-label="{pages.previous.title}" role="button">
+                            <span aria-hidden="true">&laquo;</span> <f:if condition="{pages.previous.nav_title}"><f:then>{pages.previous.nav_title}</f:then><f:else>{pages.previous.title}</f:else></f:if>
+                        </a>
+                    </li>
+                    <li class="page-item {f:if(condition: '!{pages.next}', then: 'disabled')}">
+                        <a class="page-link" href="{f:if(condition: '{pages.next}', then: '{pages.next.slug}', else: '#')}" aria-label="{pages.next.title}" role="button">
+                            <f:if condition="{pages.next.nav_title}"><f:then>{pages.next.nav_title}</f:then><f:else>{pages.next.title}</f:else></f:if> <span aria-hidden="true">&raquo;</span>
+                        </a>
+                    </li>
+                </f:if>
+                <f:if condition="{layout} == 2">
+                    <f:variable name="disable" value="{f:if(condition: '!{pages.first} || {pages.first.uid} == {pages.currentPageId}', then: '1', else: '0')}" />
+                    <li class="page-item {f:if(condition: '{disable}', then: 'disabled')}">
+                        <a class="page-link" href="{f:if(condition: '{disable}', then: '#', else: '{pages.first.slug}')}" aria-label="{pages.first.title}"{f:if(condition: '{disable}', else: ' title="{pages.first.title}"')} role="button">
+                            <span aria-hidden="true">&laquo;</span> <f:translate key="LLL:EXT:das/Resources/Private/Language/locallang_be.xlf:tt_content.paginator.first" />
+                        </a>
+                    </li>
+                    <f:variable name="disable" value="{f:if(condition: '!{pages.previous} || {pages.previous.uid} == {pages.currentPageId}', then: '1', else: '0')}" />
+                    <li class="page-item {f:if(condition: '{disable}', then: 'disabled')}">
+                        <a class="page-link" href="{f:if(condition: '{disable}', then: '#', else: '{pages.previous.slug}')}" aria-label="{pages.previous.title}"{f:if(condition: '{disable}', else: ' title="{pages.previous.title}"')} role="button">
+                            <span aria-hidden="true">&lsaquo;</span> <f:translate key="LLL:EXT:das/Resources/Private/Language/locallang_be.xlf:tt_content.paginator.prev" />
+                        </a>
+                    </li>
+                    <f:variable name="disable" value="{f:if(condition: '!{pages.next} || {pages.next.uid} == {pages.currentPageId}', then: '1', else: '0')}" />
+                    <li class="page-item {f:if(condition: '{disable}', then: 'disabled')}">
+                        <a class="page-link" href="{f:if(condition: '{disable}', then: '#', else: '{pages.next.slug}')}" aria-label="{pages.next.title}"{f:if(condition: '{disable}', else: ' title="{pages.next.title}"')} role="button">
+                            <f:translate key="LLL:EXT:das/Resources/Private/Language/locallang_be.xlf:tt_content.paginator.next" /> <span aria-hidden="true">&rsaquo;</span>
+                        </a>
+                    </li>
+                    <f:variable name="disable" value="{f:if(condition: '!{pages.last} || {pages.last.uid} == {pages.currentPageId}', then: '1', else: '0')}" />
+                    <li class="page-item {f:if(condition: '{disable}', then: 'disabled')}">
+                        <a class="page-link" href="{f:if(condition: '{disable}', then: '#', else: '{pages.last.slug}')}" aria-label="{pages.last.title}"{f:if(condition: '{disable}', else: ' title="{pages.last.title}"')} role="button">
+                            <f:translate key="LLL:EXT:das/Resources/Private/Language/locallang_be.xlf:tt_content.paginator.last" /> <span aria-hidden="true">&raquo;</span>
+                        </a>
+                    </li>
+                </f:if>
             </ul>
         </nav>
     </div>

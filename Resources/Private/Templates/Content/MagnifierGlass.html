@@ -56,9 +56,19 @@
                     <f:translate key="LLL:EXT:das/Resources/Private/Language/locallang_be.xlf:tt_content.magnifierglass.image" />
                 </th>
                 <td>
-                    <f:variable name="images" value="{das:getFalRecords(uid: record.uid, table: 'tt_content', field: 'images')}" />
+                    <f:variable name="typo3Version" value="{das:getTypo3Version()}" />
+                    <f:if condition="{typo3Version.0} > 13">
+                        <f:then>
+                            <f:variable name="images" value="{das:getFalRecords(uid: record.uid, table: 'tt_content', field: 'images')}" />
+                        </f:then>
+                        <f:else>
+                            <v:page.resources.fal table="tt_content" field="images" as="imagess" record="{record}">
+                                <f:variable name="images" value="{imagess}" />
+                            </v:page.resources.fal>
+                        </f:else>
+                    </f:if>
                     <f:if condition="{images.0}">
-                        <f:image image="{images.0}" width="100" alt="" />
+                        <img src="{f:uri.image(src: '{images.0.uid}', width: 100, treatIdAsReference: 1)}" width="100" alt=""  />
                     </f:if>
                 </td>
             </tr>
@@ -69,3 +79,4 @@
 <f:section name="Main">
     <f:render partial="Content/Main/MagnifierGlass" arguments="{_all}" />
 </f:section>
+

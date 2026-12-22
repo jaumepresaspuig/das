@@ -3,7 +3,7 @@
     "description": "Extends pages, content elements and RTE with additional fields to add Bootstrap 5 classes, and adds a new set of content elements, page templates, and viewhelpers to help building sites.",
     "type": "typo3-cms-extension",
     "license": ["LGPL-3.0-or-later"],
-    "version" : "1.0.17",
+    "version" : "1.0.18",
     "homepage": "https://das.jaumepresas.com",
     "authors": [{
         "name": "Jaume Presas Puig",
@@ -11,14 +11,14 @@
         "role": "Developer"
     }],
     "require": {
-        "typo3/cms-core": "^13.4",
-        "typo3/cms-backend": "^13.4",
-        "typo3/cms-extbase": "^13.4",
-        "typo3/cms-fluid": "^13.4",
-        "typo3/cms-fluid-styled-content": "^13.4",
-        "typo3/cms-frontend": "^13.4",
-        "fluidtypo3/flux": "^11.0 || ^11.1",
-        "fluidtypo3/vhs": "^7.1 || ^7.2"
+        "typo3/cms-core": "^13.4 || ^14.3",
+        "typo3/cms-backend": "^13.4 || ^14.3",
+        "typo3/cms-extbase": "^13.4 || ^14.3",
+        "typo3/cms-fluid": "^13.4 || ^14.3",
+        "typo3/cms-fluid-styled-content": "^13.4 || ^14.3",
+        "typo3/cms-frontend": "^13.4 || ^14.3",
+        "fluidtypo3/flux": "^11.0 || ^12.0",
+        "fluidtypo3/vhs": "^7.1 || ^8.0"
     },
     "extra": {
         "typo3/cms": {

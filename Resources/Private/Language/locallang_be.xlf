@@ -546,6 +546,18 @@
             <trans-unit id="pages.watermark.opacity">
                 <source>Opacity (%)</source>
             </trans-unit>
+            <trans-unit id="pages.ai">
+                <source>Artificial Inteligence</source>
+            </trans-unit>
+            <trans-unit id="pages.ai.description">
+                <source>Select a label if the content of this page was created or modified with artificial intelligence (to show it as such in the frontend, according to the transparency requirements of Article 50 of the European AI Act).</source>
+            </trans-unit>
+            <trans-unit id="pages.ai.1">
+                <source>Created</source>
+            </trans-unit>
+            <trans-unit id="pages.ai.2">
+                <source>Modified</source>
+            </trans-unit>
             <trans-unit id="tt_content.accordion">
                 <source>Accordion</source>
             </trans-unit>
@@ -1607,6 +1619,18 @@
             </trans-unit>
             <trans-unit id="tt_content.code.code">
                 <source>Code</source>
+            </trans-unit>
+            <trans-unit id="tt_content.ai">
+                <source>Artificial Inteligence</source>
+            </trans-unit>
+            <trans-unit id="tt_content.ai.description">
+                <source>Select a label if this content was created or modified with artificial intelligence (to show it as such in the frontend, according to the transparency requirements of Article 50 of the European AI Act).</source>
+            </trans-unit>
+            <trans-unit id="tt_content.ai.1">
+                <source>Created</source>
+            </trans-unit>
+            <trans-unit id="tt_content.ai.2">
+                <source>Modified</source>
             </trans-unit>
             <trans-unit id="rte.btn-primary">
                 <source>Button primary</source>

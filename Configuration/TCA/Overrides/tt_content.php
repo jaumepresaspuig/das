@@ -715,6 +715,34 @@ $tempColumns = [
             'rows' => 3
         ]
     ],
+    'tx_das_ai' => [
+        'label' => $languageFilePrefix . 'tt_content.ai',
+        'description' => $languageFilePrefix . 'tt_content.ai.description',
+        'l10n_mode' => 'exclude',
+        'l10n_display' => 'defaultAsReadonly',
+        'config' => [
+            'type' => 'select',
+            'renderType' => 'selectSingle',
+            'items' => [
+                [
+                    'label' => '',
+                    'value' => 0
+                ],
+                [
+                    'label' => $languageFilePrefix . 'tt_content.ai.1',
+                    'value' => 1
+                ],
+                [
+                    'label' => $languageFilePrefix . 'tt_content.ai.2',
+                    'value' => 2
+                ]
+            ],
+            'size' => 1,
+            'minitems' => 1,
+            'maxitems' => 1,
+            'default' => 0
+        ]
+    ],
 ];
 
 $GLOBALS['TCA']['tt_content']['palettes']['visibility'] = [
@@ -757,6 +785,11 @@ $GLOBALS['TCA']['tt_content']['palettes']['fontawesome'] = [
         tx_das_facolor,
         tx_das_faposition
     '
+];
+
+$GLOBALS['TCA']['tt_content']['palettes']['ai'] = [
+    'label' => $languageFilePrefix . 'tt_content.ai',
+    'showitem' => 'tx_das_ai'
 ];
 
 ExtensionManagementUtility::addTCAcolumns(
@@ -858,6 +891,13 @@ ExtensionManagementUtility::addToAllTCAtypes(
     'tx_das_stylemenu',
     '',
     'after:tx_das_faposition'
+);
+
+ExtensionManagementUtility::addToAllTCAtypes(
+    'tt_content',
+    '--palette--;;ai',
+    '',
+    'before:layout'
 );
 
 $GLOBALS['TCA']['tt_content']['types']['textmedia']['columnsOverrides']['imageorient']['onChange'] = 'reload';

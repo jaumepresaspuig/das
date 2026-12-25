@@ -83,6 +83,7 @@
         <f:if condition="{data.layout} == 3 || {data.layout} == 4">
             <div class="container">
         </f:if>
+            <f:render partial="Ai" arguments="{_all}" />
             <div id="{ce_id}" class="ce ce-type-{data.CType} {f:if(condition: '{data.colPos} > 100', then: '', else: '{settings.layoutClasses.{data.layout}}')} {f:if(condition: '{data.tx_das_dropshadow}', then: '{settings.shadowClasses.{data.tx_das_dropshadow}}')} {f:if(condition: '{data.tx_das_dropshadow}', then: '{settings.contentPadding}')} mt-{data.space_before_class} mb-{f:if(condition: '{data.space_after_class} == 100', then: '{settings.defaultSpaceAfter}', else: '{data.space_after_class}')} {f:if(condition: '{data.tx_das_visibility}', then: '{settings.colClasses.{data.tx_das_visibility}}')} {data.tx_das_textcolor} {data.tx_das_customclasses} {f:if(condition: '{bg} && {bg_img}', then: 'tx-das-bg-wrapper')}" style="{data.tx_das_customstyles}">
                 <f:if condition="{bg}">
                     <div class="tx-das-bg{f:if(condition: '!{data.tx_das_bgcolor}', then: ' {data.tx_das_bgpredefinedcolor}')}{f:if(condition: ' {data.tx_das_fixedbg}', then: ' tx-das-bg-fixed')} {settings.contentPadding} px-4 px-md-5" style="{f:if(condition: '{data.tx_das_bgcolor}', then: 'background-color: {data.tx_das_bgcolor};')}">

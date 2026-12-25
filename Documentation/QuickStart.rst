@@ -13,7 +13,6 @@ Once **Das** has been installed the TYPO3 instance is ready to go, with the page
 * *Search page*: to show the search box in the header if the extension Indexed search is installed, by setting the page that contains the search results
 * *Structured data*: to choose which kind of structured data to use: JSON-LD, Microdata or RDFa
 * *Show language selector*: to show, well, the language selector in the header
-* *Language selector label*: to label the language options with the language name or the language code (English/EN, Deutsch/DE...)
 * *Show breadcrumb*: to enable the breadcrumb, to be shown before or after the Featured content area
 * *Breadcrumb items separator*: to set the character to be used as item separator in the breadcrumb
 * *Google Maps key*: Google Maps key to be used by the Google map content element

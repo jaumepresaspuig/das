@@ -1,5 +1,6 @@
 [![Latest Stable Version](https://poser.pugx.org/jaumepresaspuig/das/v/stable.svg?style=flat-square)](https://extensions.typo3.org/jaumepresaspuig/das/)
 [![TYPO3 13](https://img.shields.io/badge/TYPO3-13-orange.svg)](https://get.typo3.org/version/13)
+[![TYPO3 14](https://img.shields.io/badge/TYPO3-14-orange.svg)](https://get.typo3.org/version/14)
 [![Total Downloads](https://poser.pugx.org/jaumepresaspuig/das/d/total?style=flat-square)](https://packagist.org/packages/jaumepresaspuig/das)
 [![Monthly Downloads](https://poser.pugx.org/jaumepresaspuig/das/d/monthly?style=flat-square)](https://packagist.org/packages/jaumepresaspuig/das)
 
@@ -33,6 +34,6 @@ composer req jaumepresaspuig/das
 
 ## Compatibility
 
-| Das | TYPO3 | PHP       | Support / Development                |
-|-----|-------|-----------|--------------------------------------|
-| 1.0 | 13.4  | 8.2 - 8.5 | features, bugfixes, security updates |
+| Das | TYPO3       | PHP       | Support / Development                |
+|-----|-------------|-----------|--------------------------------------|
+| 1.0 | 13.4 - 14.3 | 8.2 - 8.6 | features, bugfixes, security updates |

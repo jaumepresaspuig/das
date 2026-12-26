@@ -11,6 +11,8 @@ The *Headlines* palette has now some extra fields for a Pre header and to allow 
 
 The :guilabel:`Appearance` tab has now some extra fields and new predefined options for the field Layout:
 
+* *Artificial Intelligence*: this new palette allows to mark the content as generated or modified with Artifical Intelligence, to show it as such in the frontend, according to the transparency requirements of Article 50 of the European AI Act
+
 * *Layout*: the new options allow to choose the width of the content, which can go from 50% of the default width to 100% of the viewport
 
 * *Drop shadow*: to add a drop shadow around the content, with different intensities

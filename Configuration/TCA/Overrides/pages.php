@@ -399,7 +399,35 @@ $tempColumns = [
             ],
             'default' => 50
         ],
-    ]
+    ],
+    'tx_das_ai' => [
+        'label' => $languageFilePrefix . 'ai',
+        'description' => $languageFilePrefix . 'ai.description',
+        'l10n_mode' => 'exclude',
+        'l10n_display' => 'defaultAsReadonly',
+        'config' => [
+            'type' => 'select',
+            'renderType' => 'selectSingle',
+            'items' => [
+                [
+                    'label' => '',
+                    'value' => 0
+                ],
+                [
+                    'label' => $languageFilePrefix . 'ai.1',
+                    'value' => 1
+                ],
+                [
+                    'label' => $languageFilePrefix . 'ai.2',
+                    'value' => 2
+                ]
+            ],
+            'size' => 1,
+            'minitems' => 1,
+            'maxitems' => 1,
+            'default' => 0
+        ]
+    ],
 ];
 
 $GLOBALS['TCA']['pages']['palettes']['page'] = [
@@ -436,6 +464,11 @@ $GLOBALS['TCA']['pages']['palettes']['watermark'] = [
     '
 ];
 
+$GLOBALS['TCA']['pages']['palettes']['ai'] = [
+    'label' => $languageFilePrefix . 'ai',
+    'showitem' => 'tx_das_ai'
+];
+
 ExtensionManagementUtility::addTCAcolumns(
     'pages',
     $tempColumns
@@ -444,7 +477,7 @@ ExtensionManagementUtility::addTCAcolumns(
 ExtensionManagementUtility::addFieldsToPalette(
     'pages',
     'layout',
-    'tx_das_megamenu',
+    ' tx_das_megamenu',
     'after:newUntil'
 );
 
@@ -456,4 +489,11 @@ ExtensionManagementUtility::addToAllTCAtypes(
         --palette--;;page_header,
         --palette--;;watermark
     '
+);
+
+ExtensionManagementUtility::addToAllTCAtypes(
+    'pages',
+    '--palette--;;ai',
+    '',
+    'before:newUntil'
 );

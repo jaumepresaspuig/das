@@ -727,6 +727,18 @@
                 <source>Opacity (%)</source>
                 <target></target>
           </trans-unit>
+            <trans-unit id="pages.ai.description">
+                <source>Select a label if the content of this page was created or modified with artificial intelligence (to show it as such in the frontend, according to the transparency requirements of Article 50 of the European AI Act).</source>
+                <target>Selecciona una etiqueta si el contenido de esta página se creó o modificó con inteligencia artificial (para mostrarlo así en el frontend, según los requisitos de transparencia del Artículo 50 de la legislación europea sobre IA).</target>
+            </trans-unit>
+            <trans-unit id="pages.ai.1">
+                <source>Created</source>
+                <target>Creada</target>
+            </trans-unit>
+            <trans-unit id="pages.ai.2">
+                <source>Modified</source>
+                <target>Modificada</target>
+            </trans-unit>
             <trans-unit id="tt_content.accordion">
                 <source>Accordion</source>
                 <target>Acordeón</target>
@@ -2142,6 +2154,22 @@
             <trans-unit id="tt_content.code.code">
                 <source>Code</source>
                 <target>Código</target>
+            </trans-unit>
+            <trans-unit id="tt_content.ai">
+                <source>Artificial Inteligence</source>
+                <target>Intelgencia Artificial</target>
+            </trans-unit>
+            <trans-unit id="tt_content.ai.description">
+                <source>Select a label if this content was created or modified with artificial intelligence (to show it as such in the frontend, according to the transparency requirements of Article 50 of the European AI Act).</source>
+                <target>Selecciona una etiqueta si este contenido se creó o modificó con inteligencia artificial (para mostrarlo así en la interfaz, según los requisitos de transparencia del Artículo 50 de la legislación europea sobre IA).</target>
+            </trans-unit>
+            <trans-unit id="tt_content.ai.1">
+                <source>Created</source>
+                <target>Creado</target>
+            </trans-unit>
+            <trans-unit id="tt_content.ai.2">
+                <source>Modified</source>
+                <target>Modificado</target>
             </trans-unit>
             <trans-unit id="rte.btn-primary">
                 <source>Button primary</source>

@@ -735,6 +735,18 @@
                 <source>Opacity (%)</source>
                 <target>Deckkraft (%)</target>
           </trans-unit>
+            <trans-unit id="pages.ai.description">
+                <source>Select a label if the content of this page was created or modified with artificial intelligence (to show it as such in the frontend, according to the transparency requirements of Article 50 of the European AI Act).</source>
+                <target>Wähle eine Kennzeichnung aus, wenn der Inhalt dieser Seite mithilfe künstlicher Intelligenz erstellt oder geändert wurde (damit dies im Frontend angezeigt wird, entsprechend den Transparenzanforderungen des Artikel 50 der europäischen KI-Verordnung).</target>
+            </trans-unit>
+            <trans-unit id="pages.ai.1">
+                <source>Created</source>
+                <target>Erstellt</target>
+            </trans-unit>
+            <trans-unit id="pages.ai.2">
+                <source>Modified</source>
+                <target>Geändert</target>
+            </trans-unit>
             <trans-unit id="tt_content.accordion">
                 <source>Accordion</source>
                 <target>Akordeon</target>
@@ -2141,6 +2153,22 @@
             <trans-unit id="tt_content.code.code">
                 <source>Code</source>
                 <target>Code</target>
+            </trans-unit>
+            <trans-unit id="tt_content.ai">
+                <source>Artificial Inteligence</source>
+                <target>Künstlicher Intelligenz</target>
+            </trans-unit>
+            <trans-unit id="tt_content.ai.description">
+                <source>Select a label if this content was created or modified with artificial intelligence (to show it as such in the frontend, according to the transparency requirements of Article 50 of the European AI Act).</source>
+                <target>Wähle eine Kennzeichnung aus, wenn dieser Inhalt mithilfe künstlicher Intelligenz erstellt oder geändert wurde (damit dies im Frontend angezeigt wird, entsprechend den Transparenzanforderungen des Artikel 50 der europäischen KI-Verordnung).</target>
+            </trans-unit>
+            <trans-unit id="tt_content.ai.1">
+                <source>Created</source>
+                <target>Erstellt</target>
+            </trans-unit>
+            <trans-unit id="tt_content.ai.2">
+                <source>Modified</source>
+                <target>Geändert</target>
             </trans-unit>
             <trans-unit id="rte.btn-primary">
                 <source>Button primary</source>

@@ -26,9 +26,12 @@ Once **Das** has been installed the TYPO3 instance is ready to go, with the page
 
 These fields can be disabled via TSConfig if you don't want to give so much freedom to editors.
 
-Additionally, a new field *Show sub-pages of this page as a mega menu in the navigation bar* has been added to the :guilabel:`Appearance` tab of the pages, so pages that are in the first navigation level can have its sub-pages shown in a mega menu in the navigation bar.
+Additionally, a new palette and a new field have been added to the :guilabel:`Appearance` tab of the pages:
+
+* *Artificial Intelligence*: this new palette allows to mark the page as generated or modified with Artifical Intelligence, to show it as such in the frontend, according to the transparency requirements of Article 50 of the European AI Act
+* *Show sub-pages of this page as a mega menu in the navigation bar*: this new field allows to display the sub-pages of this page as a mega menu in the navigation bar
 
 .. figure:: ./Images/quick-start-2.png
    :width: 940px
-   :alt: Das configuration
+   :alt: Page appearance
    :class: with-shadow

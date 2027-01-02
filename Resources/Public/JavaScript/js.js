@@ -93,7 +93,7 @@ $.fn.isOnScreen = function () {
 };
 
 function initCounter() {
-    $(".tx-das-content-counter h1 span").each(function () {
+    $(".tx-das-content-counter p.h1 span").each(function () {
         var counterId = $(this).attr("id");
         if ($("#" + counterId).isOnScreen()) {
             dasCounter(counterId, $("#" + counterId).data("from"), $("#" + counterId).data("to"), parseInt($("#" + counterId).data("speed")) * 5);
@@ -305,15 +305,15 @@ function initSideCe() {
 function initCountdowns() {
     $(".tx-das-content-countdown").each(function() {
         var $el = $(this),
-            dateAndTime = $el.attr("data-dateandtime"),
+            dateAndTime = Number($el.attr("data-dateandtime"))*1000,
             targetDate = new Date(dateAndTime);
         setInterval(function() {
             var now = new Date(),
                 distance = targetDate - now,
-                days = Math.floor(distance / (1000 * 60 * 60 * 24)),
-                hours = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60)),
-                minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60)),
-                seconds = Math.floor((distance % (1000 * 60)) / 1000);
+                days = Math.floor(distance / 86400000),
+                hours = Math.floor((distance % 86400000) / 3600000),
+                minutes = Math.floor((distance % 3600000) / 60000),
+                seconds = Math.floor((distance % 60000) / 1000);
             if (hours < 10) hours = "0" + hours;
             if (minutes < 10) minutes = "0" + minutes;
             if (seconds < 10) seconds = "0" + seconds;

@@ -1,7 +1,8 @@
-Latest release: 1.0.19 (2026/12/27 00:23:25)
+Latest release: 1.0.20 (2027/01/02 12:15:03)
 
 All release change logs:
 
+* [1.0.19 (2027/01/02) - Full list of changes](https://github.com/jaumepresaspuig/das/compare/1.0.19...1.0.20)
 * [1.0.19 (2026/12/27) - Full list of changes](https://github.com/jaumepresaspuig/das/compare/1.0.18...1.0.19)
 * [1.0.18 (2026/12/22) - Full list of changes](https://github.com/jaumepresaspuig/das/compare/1.0.17...1.0.18)
 * [1.0.17 (2026/12/18) - Full list of changes](https://github.com/jaumepresaspuig/das/compare/1.0.16...1.0.17)
